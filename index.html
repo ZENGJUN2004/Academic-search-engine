@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Research Hub - Search All Possible .gov/.edu/.org</title>
+        <title>学术搜索 Hub - 搜索所有 .gov/.edu/.org 学术资源</title>
         <link rel="stylesheet" href="style.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,23 +18,18 @@
         ></script>
     </head>
     <body x-data="searchApp" class="min-h-screen">
-        <!-- Navigation -->
-
-
         <!-- Hero Section -->
         <header class="hero-section">
             <div class="hero-container">
                 <div class="hero-content">
-                    <h1 class="hero-title">Search All Possible .gov/.edu/.org</h1>
+                    <h1 class="hero-title">学术资源一站式搜索</h1>
                     <p class="hero-subtitle">
-                        Search across 50+ academic databases and repositories to
-                        find research papers, articles, and scholarly content in
-                        one place.
+                        同时搜索50+学术数据库和资源库，一键查找学术论文、文章和 scholarly 内容。
                     </p>
 
                     <!-- Search Box -->
                     <section class="search-section" aria-labelledby="search-heading">
-                        <h2 id="search-heading" class="sr-only">Search</h2>
+                        <h2 id="search-heading" class="sr-only">搜索</h2>
                         <div class="search-container">
                             <div class="search-input-wrapper">
                                 <div class="search-icon">
@@ -64,76 +59,77 @@
                                 <input
                                     type="text"
                                     x-model.debounce.500ms="query"
-                                    placeholder="Search academic papers, datasets, books..."
+                                    placeholder="搜索学术论文、数据集、图书..."
                                     class="search-input"
                                     autocomplete="off"
                                 />
                             </div>
                         </div>
-                                     <!-- Filters Sidebar -->
-                <aside class="filters-sidebar">
-                    <input type="checkbox" id="filters-toggle" class="filters-toggle-checkbox" x-ref="filtersToggle" />
-                    <div class="filters-header">
-                        <label for="filters-toggle" class="filters-toggle" x-show="!Object.keys(stats).length"
-                        style='display: flex;'>
-                            <svg
-                                width="20"
-                                height="20"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M3 6H21M3 12H21M3 18H21"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                />
-                            </svg>
-                            filters
-                        </label>
-                    </div>
 
-                    <div class="filters-content">
-                        <div class="provider-actions">
-                            <button
-                                @click="selectAllProviders()"
-                                class="action-btn"
-                            >
-                                Select All
-                            </button>
-                            <button
-                                @click="unselectAllProviders()"
-                                class="action-btn secondary"
-                            >
-                                Clear All
-                            </button>
-                        </div>
+                        <!-- Filters Sidebar -->
+                        <aside class="filters-sidebar">
+                            <input type="checkbox" id="filters-toggle" class="filters-toggle-checkbox" x-ref="filtersToggle" />
+                            <div class="filters-header">
+                                <label for="filters-toggle" class="filters-toggle" x-show="!Object.keys(stats).length"
+                                style='display: flex;'>
+                                    <svg
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M3 6H21M3 12H21M3 18H21"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                    筛选器
+                                </label>
+                            </div>
 
-                        <ul class="provider-grid">
-                            <template x-for="provider in sortedProviders" :key="provider">
-                                <li class="provider-checkbox" :class="{'provider-failed': stats[provider] && !stats[provider].success && stats[provider].count === 0}">
-                                    <label>
-                                        <input type="checkbox" x-model="selectedProviders" :value="provider" class="checkbox-input" />
-                                        <div class="checkbox-custom"></div>
-                                        <span class="provider-name" x-text="provider"></span>
-                                        <span class="provider-count" x-show="stats[provider] && (stats[provider].success || stats[provider].count > 0)" x-text="stats[provider]?.count || 0"></span>
-                                        <template x-if="stats[provider] && !stats[provider].success && stats[provider].count === 0">
-                                            <svg class="failed-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <circle cx="12" cy="12" r="10"></circle>
-                                                <line x1="12" y1="8" x2="12" y2="12"></line>
-                                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                                            </svg>
-                                        </template>
-                                    </label>
-                                </li>
-                            </template>
-                        </ul>
-                    </div>
+                            <div class="filters-content">
+                                <div class="provider-actions">
+                                    <button
+                                        @click="selectAllProviders()"
+                                        class="action-btn"
+                                    >
+                                        全选
+                                    </button>
+                                    <button
+                                        @click="unselectAllProviders()"
+                                        class="action-btn secondary"
+                                    >
+                                        清空
+                                    </button>
+                                </div>
 
-                    <label for="filters-toggle" class="filters-backdrop"></label>
-                </aside>
+                                <ul class="provider-grid">
+                                    <template x-for="provider in sortedProviders" :key="provider">
+                                        <li class="provider-checkbox" :class="{'provider-failed': stats[provider] && !stats[provider].success && stats[provider].count === 0}">
+                                            <label>
+                                                <input type="checkbox" x-model="selectedProviders" :value="provider" class="checkbox-input" />
+                                                <div class="checkbox-custom"></div>
+                                                <span class="provider-name" x-text="provider"></span>
+                                                <span class="provider-count" x-show="stats[provider] && (stats[provider].success || stats[provider].count > 0)" x-text="stats[provider]?.count || 0"></span>
+                                                <template x-if="stats[provider] && !stats[provider].success && stats[provider].count === 0">
+                                                    <svg class="failed-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <circle cx="12" cy="12" r="10"></circle>
+                                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                                    </svg>
+                                                </template>
+                                            </label>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+
+                            <label for="filters-toggle" class="filters-backdrop"></label>
+                        </aside>
 
                     </section>
                 </div>
@@ -149,14 +145,14 @@
                             class="stat-number"
                             x-text="Object.keys(stats).length"
                         ></span>
-                        <span class="stat-label">Sources</span>
+                        <span class="stat-label">数据源</span>
                     </li>
                     <li class="stat-item">
                         <span
                             class="stat-number"
                             x-text="Object.values(stats).reduce((sum, provider) => sum + provider.count, 0)"
                         ></span>
-                        <span class="stat-label">Results</span>
+                        <span class="stat-label">结果数</span>
                     </li>
                 </ul>
                 <label for="filters-toggle" class="filters-toggle-header">
@@ -175,7 +171,7 @@
                             stroke-linejoin="round"
                         />
                     </svg>
-                    <span>Filters</span>
+                    <span>筛选器</span>
                 </label>
             </div>
         </header>
@@ -183,7 +179,7 @@
         <!-- Main Content -->
         <main class="main-content">
             <div class="content-container">
-   
+
                 <!-- Results Section -->
                 <section class="results-section">
                     <!-- Loading State -->
@@ -195,10 +191,9 @@
                                 <div class="dot"></div>
                             </div>
                         </div>
-                        <h3>Searching Academic Databases</h3>
+                        <h3>正在搜索学术数据库</h3>
                         <p>
-                            Querying multiple sources for the most relevant
-                            results...
+                            正在从多个数据源获取最相关的结果...
                         </p>
                     </div>
 
@@ -239,10 +234,10 @@
                                 />
                             </svg>
                         </div>
-                        <h3>Search Error</h3>
+                        <h3>搜索错误</h3>
                         <p x-text="error"></p>
                         <button @click="search()" class="retry-btn">
-                            Try Again
+                            重试
                         </button>
                     </div>
 
@@ -252,11 +247,11 @@
                         class="results-header"
                     >
                         <h2 class="results-title">
-                            Showing <span x-text="results.length"></span> results
+                            显示 <span x-text="results.length"></span> 个结果
                             <span x-show="query" class="search-query"
-                                >for "<span x-text="query"></span>"</span
+                                >（搜索 "<span x-text="query"></span>"）</span
                             >
-                            <span x-show="loading" class="searching-indicator"> (searching...)</span>
+                            <span x-show="loading" class="searching-indicator">（搜索中...）</span>
                         </h2>
                     </header>
 
@@ -300,7 +295,7 @@
                                     </div>
                                     <h3
                                         class="result-title"
-                                        x-text="result.title || 'Untitled'"
+                                        x-text="result.title || '无标题'"
                                     ></h3>
                                 </header>
 
@@ -341,7 +336,7 @@
                                                 x-show="result.author && result.author.split(',').length > 2"
                                                 @click="expanded = !expanded"
                                                 class="expand-authors-btn"
-                                                x-text="expanded ? 'show less' : '...'"
+                                                x-text="expanded ? '收起' : '更多'"
                                             ></button>
                                         </div>
                                     </div>
@@ -359,7 +354,7 @@
                                             x-show="(result.description || result.abstract || '').length > 200"
                                             @click="expanded = !expanded"
                                             class="expand-btn"
-                                            x-text="expanded ? 'Show Less' : 'Read More'"
+                                            x-text="expanded ? '收起' : '展开'"
                                         ></button>
                                     </div>
 
@@ -384,12 +379,12 @@
                                             <span
                                                 x-show="result.is_oa"
                                                 class="pill access-pill open-access"
-                                                >Open Access</span
+                                                >开放获取</span
                                             >
                                             <span
                                                 x-show="result.is_oa === false"
                                                 class="pill access-pill closed-access"
-                                                >Closed Access</span
+                                                >受限访问</span
                                             >
                                             <span
                                                 x-show="result.cited_by_count !== undefined"
@@ -418,14 +413,14 @@
                                                     />
                                                 </svg>
                                                 <span
-                                                    x-text="result.cited_by_count + ' citations'"
+                                                    x-text="result.cited_by_count + ' 次引用'"
                                                 ></span>
                                             </span>
                                             <span
                                                 x-show="result.relevance_score && result.relevance_score > 0"
                                                 class="pill score-pill"
                                             >
-                                                Score:
+                                                相关度:
                                                 <span
                                                     x-text="result.relevance_score ? result.relevance_score.toFixed(2) : 'N/A'"
                                                 ></span>
@@ -475,7 +470,7 @@
                                         rel="noopener noreferrer"
                                         class="view-link"
                                     >
-                                        <span>View Source</span>
+                                        <span>查看来源</span>
                                         <svg
                                             width="16"
                                             height="16"
@@ -520,7 +515,7 @@
                             @click="showMore()"
                             class="show-more-btn"
                         >
-                            <span>Show More Results</span>
+                            <span>加载更多结果</span>
                             <svg
                                 width="16"
                                 height="16"
@@ -568,10 +563,9 @@
                                 />
                             </svg>
                         </div>
-                        <h3>No Results Found</h3>
+                        <h3>未找到结果</h3>
                         <p>
-                            Try adjusting your search terms or selecting
-                            different data sources.
+                            请尝试调整搜索词或选择不同的数据源。
                         </p>
                     </div>
 
@@ -581,11 +575,9 @@
                         class="initial-state"
                     >
                         <div class="initial-content">
-                            <h3>Start Your Research</h3>
+                            <h3>开始您的学术研究</h3>
                             <p>
-                                Enter a search term above to discover academic
-                                papers, books, and datasets from leading
-                                repositories.
+                                在上方输入搜索词，发现来自各大资源库的学术论文、图书和数据集。
                             </p>
                         </div>
                     </div>

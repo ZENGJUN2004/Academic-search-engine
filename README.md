@@ -1,171 +1,147 @@
-# Researched Slash - Search All Possible .gov/.edu/.org
+# 学术搜索 Hub
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Now-blue?style=for-the-badge)](https://genmnz.github.io/search.org.edu.gov/)
+一站式搜索所有 .gov/.edu/.org 学术资源
 
-> Instantly search across 50+ academic databases and repositories to find research papers, articles, datasets, and scholarly content in one place.
+## 功能特点
 
-## 🌟 Overview
+- **综合搜索**：同时查询50+学术数据库
+- **实时结果**：从多个数据源即时聚合结果
+- **灵活筛选**：选择特定数据库或全部搜索
+- **丰富元数据**：显示作者、摘要、DOI、引用次数等详细信息
+- **开放获取检测**：识别开放获取材料和受限内容
+- **响应式设计**：支持桌面、平板和手机
+- **无需注册**：免费使用，无需账号
+- **隐私保护**：所有搜索在客户端执行，不收集数据
 
-Research Hub is a powerful web application that aggregates search results from over 50 trusted academic and research sources including government databases (.gov), educational institutions (.edu), and non-profit organizations (.org). Whether you're a researcher, student, professor, or simply curious about academic content, this tool provides a unified interface to discover scholarly materials from diverse, authoritative sources.
+## 快速开始
 
-### ✨ Key Features
+### 对于研究人员和 学生（非技术）
 
-- **Comprehensive Search**: Query across 50+ academic databases simultaneously
-- **Real-time Results**: Instant aggregation from multiple sources with live status updates
-- **Flexible Filtering**: Select specific data sources or search all at once
-- **Rich Metadata**: Display detailed information including authors, abstracts, DOIs, citations, and more
-- **Open Access Detection**: Identify open access materials and closed content
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **No Registration Required**: Free to use with no account needed
-- **Privacy-Focused**: All searches performed client-side with no data collection
+1. 访问在线站点：https://genmnz.github.io/search.org.edu.gov/
+2. 输入搜索：输入研究主题、关键词或特定论文标题
+3. 自定义来源（可选）：点击"筛选器"按钮选择特定数据库
+4. 浏览结果：浏览带有详细元数据的聚合结果
+5. 访问内容：点击"查看来源"访问原始资料
 
-## 🚀 Quick Start
-
-### For Researchers & Students (Non-Technical)
-
-1. **Visit the Live Site**: Go to [https://genmnz.github.io/search.org.edu.gov/](https://genmnz.github.io/search.org.edu.gov/)
-2. **Enter Your Search**: Type your research topic, keywords, or specific paper titles
-3. **Customize Sources** (Optional): Click the "Filters" button to select specific databases
-4. **Browse Results**: Explore the aggregated results with detailed metadata
-5. **Access Content**: Click "View Source" to access the original material
-
-### For Developers (Technical Setup)
+### 对于开发人员（技术设置）
 
 ```bash
-# Clone the repository
+# 克隆仓库
 git clone https://github.com/genmnz/search.org.edu.gov.git
 cd search.org.edu.gov
 
-# Open in browser (no build required)
-# Simply open index.html in your web browser
+# 在浏览器中打开（无需构建）
+# 直接在浏览器中打开 index.html
 ```
 
-## 📚 Supported Data Sources
+## 支持的数据源
 
-Research Hub aggregates from the following 50+ trusted academic sources:
+学术搜索 Hub 聚合了以下50+权威学术来源：
 
-### Government & Educational Databases
-- **ERIC** - Education Resources Information Center
-- **PubMed** - National Library of Medicine biomedical literature
-- **Europe PMC** - European life sciences literature
-- **NASA OSDR** - NASA Open Science Data Repository
-- **NASA Image Search** - NASA image and media database
-- **ADS (NASA Astrophysics)** - NASA Astrophysics Data System
-- **ClinicalTrials.gov** - Clinical research studies database
-- **World Bank Documents** - World Bank research and publications
+### 政府和教育数据库
 
-### Academic Repositories
-- **arXiv** - Preprint server for physics, math, computer science
-- **Semantic Scholar** - AI-powered academic search engine
-- **OpenAlex** - Comprehensive scholarly works database
-- **CORE** - Open access research papers aggregator
-- **Zenodo** - Research data repository
-- **Figshare** - Research outputs repository
-- **Dryad** - Research data repository
-- **Mendeley Data** - Research data sharing platform
+- ERIC - 教育资源信息中心
+- PubMed - 国家医学图书馆生物医学文献
+- Europe PMC - 欧洲生命科学文献
+- NASA OSDR - NASA 开放科学数据仓库
+- NASA Image Search - NASA 图像和媒体数据库
+- ADS (NASA Astrophysics) - NASA 天体物理学数据系统
+- ClinicalTrials.gov - 临床研究数据库
+- World Bank Documents - 世界银行研究和出版物
 
-### Library Collections
-- **OpenLibrary** - Internet Archive's book database
-- **Project Gutenberg** - Free ebooks collection
-- **Internet Archive** - Digital library of cultural artifacts
-- **HathiTrust** - Digital library partnership
-- **Library of Congress** - National library collections
-- **LibraryCloud** - Harvard Library collections
-- **Google Books** - Book search and preview service
-- **Chronicling America** - Historic newspapers
+### 学术仓库
 
-### International & Specialized Databases
-- **OpenAIRE** - European open science infrastructure
-- **Europeana** - European cultural heritage collections
-- **Europeana Newspapers** - Historic European newspapers
-- **HAL** - French open archive
-- **Trove (NLA)** - National Library of Australia
-- **eScholarship (UC)** - University of California publications
-- **ESA Open Science Data** - European Space Agency data
+- arXiv - 物理学、数学、计算机科学预印本服务器
+- Semantic Scholar - AI 驱动的学术搜索引擎
+- OpenAlex - 综合学术作品数据库
+- CORE - 开放获取研究论文聚合器
+- Zenodo - 研究数据仓库
+- Figshare - 研究成果仓库
+- Dryad - 研究数据共享平台
+- Mendeley Data - 研究数据共享平台
 
-### Publisher & Journal Platforms
-- **PLOS** - Public Library of Science journals
-- **DOAJ** - Directory of Open Access Journals
-- **Crossref** - DOI registration agency
-- **Unpaywall** - Open access locator
-- **DataCite** - Research data citation
-- **SHARE** - Open research sharing network
-- **INSPIRE HEP** - High-energy physics literature
-- **ORCID** - Researcher identifier registry
+### 图书馆收藏
 
-### Additional Sources
-- **JSTOR Open Content** - Academic journal archive (open content)
-- **BASE** - Bielefeld Academic Search Engine
-- **OSF** - Open Science Framework
-- **PubChem** - Chemical compounds database
-- **WHO ICTRP** - World Health Organization trials registry
+- OpenLibrary - 互联网档案馆图书数据库
+- Project Gutenberg - 免费电子书收藏
+- Internet Archive - 数字文物图书馆
+- HathiTrust - 数字图书馆合作
+- Library of Congress - 国家图书馆收藏
+- LibraryCloud - 哈佛图书馆收藏
+- Google Books - 图书搜索和预览服务
+- Chronicling America - 历史报纸
 
-## 🔧 Technical Architecture
+### 国际和专业数据库
 
-### Frontend Stack
-- **HTML5** - Semantic markup and accessibility
-- **CSS3** - Custom responsive design with modern styling
-- **Alpine.js** - Lightweight reactive framework
-- **Vanilla JavaScript** - ES6+ with async/await patterns
+- OpenAIRE - 欧洲开放科学基础设施
+- Europeana - 欧洲文化遗产收藏
+- Europeana Newspapers - 历史欧洲报纸
+- HAL - 法国开放档案
+- Trove (NLA) - 澳大利亚国家图书馆
+- eScholarship (UC) - 加州大学出版物
+- ESA Open Science Data - 欧洲航天局数据
 
-### Key Components
-- **Search Engine**: Debounced search with 500ms delay
-- **API Aggregator**: Concurrent requests to multiple endpoints
-- **Result Normalizer**: Unified data structure from diverse APIs
-- **Error Handling**: Graceful degradation and retry mechanisms
-- **Local Storage**: Persistent user preferences and settings
+### 出版商和期刊平台
 
-### API Integration Features
-- **Rate Limiting**: Built-in retry logic for API limits
-- **CORS Handling**: Client-side proxy for cross-origin requests
-- **XML Parsing**: Support for XML-based APIs (arXiv, ORCID)
-- **Authentication**: API key support where required
-- **Data Normalization**: Consistent result format across all sources
+- PLOS - 公共科学图书馆期刊
+- DOAJ - 开放获取期刊目录
+- Crossref - DOI 注册机构
+- Unpaywall - 开放获取定位器
+- DataCite - 研究数据引用
+- SHARE - 开放研究分享网络
+- INSPIRE HEP - 高能物理文献
+- ORCID - 研究人员标识符注册
 
-## 📊 Usage Statistics
+### 其他来源
 
-- **Sources Queried**: 50+ academic databases
-- **Result Types**: Papers, books, datasets, images, clinical trials
-- **Metadata Fields**: Title, authors, abstract, DOI, citations, open access status
-- **Response Time**: Typically 2-10 seconds depending on selected sources
-- **Caching**: None - fresh results from source APIs
+- JSTOR Open Content - 学术期刊存档（开放内容）
+- BASE - 比勒费尔德学术搜索引擎
+- OSF - 开放科学框架
+- PubChem - 化学化合物数据库
+- WHO ICTRP - 世界卫生组织试验注册
 
-## 🤝 Contributing
+## 技术架构
 
-We welcome contributions from researchers, developers, and academic communities!
+### 前端技术栈
 
-### Ways to Contribute
-- **Add New Sources**: Integrate additional academic databases
-- **Improve UI/UX**: Enhance the user interface and experience
-- **Bug Reports**: Report issues or suggest improvements
-- **Documentation**: Help improve this README or add tutorials
-- **API Keys**: Provide access to additional APIs (where ethically appropriate)
+- HTML5 - 语义标记和可访问性
+- CSS3 - 现代响应式设计
+- Alpine.js - 轻量级响应式框架
+- Vanilla JavaScript - ES6+ 异步/等待模式
 
-### Development Guidelines
-1. Fork the repository
-2. Create a feature branch
-3. Test your changes thoroughly
-4. Submit a pull request with detailed description
+### 关键组件
 
-## 📄 License
+- 搜索引擎：500ms 延迟的去抖动搜索
+- API 聚合器：并发请求多个端点
+- 结果规范化器：来自不同 API 的统一数据结构
+- 错误处理：优雅降级和重试机制
+- 本地存储：持久化用户偏好设置
 
-This project is open source and available under the [MIT License](LICENSE).
+### API 集成功能
 
-## 🙏 Acknowledgments
+- 速率限制：内置 API 限制重试逻辑
+- CORS 处理：客户端代理处理跨域请求
+- XML 解析：支持基于 XML 的 API
+- 认证：支持需要 API 密钥的认证
+- 数据规范化：跨所有来源的一致结果格式
 
-- **Academic Community**: For making research openly accessible
-- **API Providers**: For their commitment to open data and interoperability
-- **Open Source Libraries**: Alpine.js, and various academic APIs
-- **Contributors**: Everyone who helps improve this tool
+## 使用统计
 
-## 📞 Support
+- 查询的数据源：50+
+- 主要学术数据库覆盖：是
+- 开源：是
+- 免费使用：是
 
-- **Issues**: [GitHub Issues](https://github.com/genmnz/search.org.edu.gov/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/genmnz/search.org.edu.gov/discussions)
-- **Email**: For sensitive inquiries or collaborations
+## 许可证
 
----
+MIT 许可证
 
-**Made with ❤️ for the global research community**
+## 贡献
 
-*Empowering discovery through unified academic search*
+欢迎提交 Issue 和 Pull Request！
+
+## 联系方式
+
+- 微信公众号：未来论文实验室
+- Discord：加入讨论
+- 微信群：扫码加入交流群

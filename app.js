@@ -166,19 +166,20 @@ document.addEventListener("alpine:init", () => {
 
       if (providersToSearch.length === 0) {
         this.loading = false;
-        this.error = "Please select at least one data source.";
+        this.error = "请至少选择一个数据源。";
         return;
       }
 
       const searchPromises = providersToSearch.map(api => {
-        const promise = this.fetchProvider(api);
+        const enhancedQuery = this.getEnhancedQuery(this.query, api);
+        const promise = this.fetchProvider(api, enhancedQuery);
         return promise.then(normalized => {
             this.stats[api.name] = { count: normalized.length, success: true };
             if (normalized.length > 0) {
                 this.rawResults.push(...normalized);
             }
         }).catch(error => {
-            console.error(`Error fetching from ${api.name}:`, error);
+            console.error(`从 ${api.name} 获取数据出错:`, error);
             this.stats[api.name] = { count: 0, success: false };
         });
       });
@@ -186,13 +187,40 @@ document.addEventListener("alpine:init", () => {
       Promise.allSettled(searchPromises).finally(() => {
         this.loading = false;
         if (this.rawResults.length === 0 && !this.error) {
-          this.error = "No results found from any source.";
+          this.error = "未从任何数据源找到结果。";
         }
       });
     },
 
-    async fetchProvider(api) {
-        const url = api.getUrl(this.query);
+    getEnhancedQuery(query, api) {
+      const trimmedQuery = query.trim();
+      if (!trimmedQuery) return "";
+
+      // Check if query contains Chinese characters
+      const isChinese = /[\u4e00-\u9fa5]/.test(trimmedQuery);
+
+      // For APIs that support full-text search, return query as-is
+      if (api.supportFullText) {
+        return trimmedQuery;
+      }
+
+      // For Chinese queries, some APIs work better with modified queries
+      // Remove extra whitespace for APIs that don't handle it well
+      if (api.name === "ERIC" || api.name === "OpenAlex" || api.name === "Crossref") {
+        // These APIs sometimes have issues with special characters
+        return trimmedQuery.replace(/[<>]/g, ' ').trim();
+      }
+
+      // For Google Books, remove special characters that might cause issues
+      if (api.name === "Google Books") {
+        return trimmedQuery.replace(/[<>]/g, ' ').trim();
+      }
+
+      return trimmedQuery;
+    },
+
+    async fetchProvider(api, enhancedQuery) {
+        const url = api.getUrl(enhancedQuery || this.query);
         let options;
 
         if (api.method === "POST") {
@@ -281,6 +309,7 @@ const inspireSort = "relevance";
 const API_LIST = [
   {
     name: "ERIC",
+    supportFullText: true,
     getUrl: (query) =>
       `https://api.ies.ed.gov/eric/?search=${encodeURIComponent(query)}&format=json&rows=${maxResults}&start=${offset}&sort=${sortByRelevance}&fields=${ericFields}`,
     normalize: (data) => {
@@ -561,8 +590,9 @@ const API_LIST = [
   },
   {
     name: "OpenAlex",
+    supportFullText: true,
     getUrl: (query) =>
-      `https://api.openalex.org/works?filter=display_name.search:${encodeURIComponent(query)}&per-page=${maxResults}&page=${page}&sort=${openalexSort}`,
+      `https://api.openalex.org/works?search=${encodeURIComponent(query)}&per-page=${maxResults}&page=${page}&sort=${openalexSort}`,
     normalize: (data) =>
       data.results?.map((item) => ({
         title: item.title || "Untitled",
@@ -624,6 +654,7 @@ const API_LIST = [
   },
   {
     name: "Crossref",
+    supportFullText: true,
     getUrl: (query) =>
       `https://api.crossref.org/works?query=${encodeURIComponent(query)}&select=DOI,title,author,published-print,abstract&rows=${maxResults}&sort=${crossrefSort}&mailto=${crossrefMailto}`,
     normalize: (data) => {
@@ -656,6 +687,7 @@ const API_LIST = [
   },
   {
     name: "PubMed",
+    supportFullText: true,
     getUrl: (query) =>
       `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(query)}&retmode=json&retmax=${maxResults}&sort=${sortByRelevance}`,
     normalize: async (data) => {
@@ -695,6 +727,7 @@ const API_LIST = [
   },
   {
     name: "Europe PMC",
+    supportFullText: true,
     getUrl: (query) =>
       `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&format=json&pageSize=${maxResults}`,
     normalize: (data) => {
@@ -1038,6 +1071,7 @@ const API_LIST = [
   // },
   {
     name: "Semantic Scholar",
+    supportFullText: true,
     // API key can be set as an environment variable for higher rate limits
     getUrl: (query) => {
       // Add API key if available in environment
